@@ -23,6 +23,11 @@ def cfg(tmp_path):
 
 
 @pytest.fixture
+def operator_auth(cfg):
+    from backend.agent.tokens import issue
+    return ("studio", issue(cfg,"test-workstation",{"operator"}))
+
+@pytest.fixture
 def client(cfg):
     with TestClient(create_app(cfg), base_url="http://127.0.0.1:7860") as http:
         yield http

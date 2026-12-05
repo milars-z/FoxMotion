@@ -1,0 +1,301 @@
+.game {
+  min-height: 100vh;
+  background: #101513;
+  color: #e1e8df;
+}
+.g-head {
+  height: 60px;
+  display: flex;
+  align-items: center;
+  gap: 42px;
+  padding: 0 3vw;
+  border-bottom: 1px solid #354039;
+}
+.g-head b {
+  font-size: 20px;
+}
+.game nav,
+.g-tools,
+.g-pair {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.game a {
+  color: #c6e79f;
+  text-decoration: none;
+}
+.game nav a {
+  color: #a6b3a8;
+  padding: 14px 6px;
+}
+.game nav [aria-current] {
+  color: #d4f4b1;
+  border-bottom: 2px solid #b5dc92;
+}
+.game main {
+  width: min(1620px, 96%);
+  margin: 22px auto;
+}
+.game h1 {
+  font-size: 26px;
+  margin: 0 0 18px;
+}
+.g-layout {
+  display: grid;
+  grid-template-columns: minmax(185px, 0.65fr) minmax(300px, 1.8fr) minmax(
+      250px,
+      0.9fr
+    );
+  align-items: start;
+  gap: 12px;
+}
+.game section,
+.game aside {
+  padding: 16px;
+  background: #19201d;
+  border: 1px solid #344139;
+  border-radius: 9px;
+  min-width: 0;
+}
+.game h2 {
+  font-size: 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 15px;
+}
+.game h2 svg {
+  width: 18px;
+}
+.game label {
+  display: grid;
+  gap: 5px;
+  margin: 10px 0;
+  font-size: 13px;
+  color: #b5c3b7;
+}
+.game input,
+.game textarea,
+.game select,
+.game button {
+  border: 1px solid #435247;
+  border-radius: 5px;
+  background: #101713;
+  color: #eef5eb;
+  padding: 7px;
+  min-width: 0;
+  max-width: 100%;
+}
+.game button:hover,
+.game button.active {
+  border-color: #9bc67d;
+}
+.game .g-primary {
+  background: #c3e79d;
+  color: #1a2918;
+  font-weight: 600;
+  width: 100%;
+  margin-top: 10px;
+}
+.game aside > button {
+  display: block;
+  width: 100%;
+  text-align: left;
+  margin: 5px 0;
+}
+.game small,
+.game p {
+  display: block;
+  color: #abb9ac;
+  font-size: 13px;
+}
+.game small {
+  margin-top: 4px;
+}
+.game [role="alert"] {
+  border-left: 3px solid #f5ac75;
+  padding: 8px 12px;
+  color: #f6d0ad;
+}
+.g-canvas {
+  position: relative;
+  min-height: 290px;
+  aspect-ratio: 4/3;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: repeating-conic-gradient(#2d3933 0 25%, #25312b 0 50%) 0 0/24px
+    24px;
+  border-radius: 5px;
+}
+.g-canvas img,
+.g-canvas video {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+.g-tools {
+  margin: 12px 0;
+  font-size: 13px;
+  align-items: center;
+}
+.g-tools a {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.g-pair > label {
+  flex: 1 1 60px;
+}
+.game label.g-check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.game input[type="checkbox"] {
+  width: auto;
+}
+.game summary {
+  cursor: pointer;
+  padding: 8px 0;
+  color: #c9debd;
+}
+.game textarea {
+  width: 100%;
+  min-height: 68px;
+}
+.game button:disabled {
+  opacity: 0.5;
+}
+@media (max-width: 940px) {
+  .g-layout {
+    grid-template-columns: 1fr 1fr;
+  }
+  .game aside {
+    grid-column: 1/-1;
+    max-height: 260px;
+    overflow: auto;
+  }
+}
+@media (max-width: 680px) {
+  .g-layout {
+    display: flex;
+    flex-direction: column;
+  }
+  .g-layout > * {
+    width: 100%;
+  }
+  .g-head {
+    gap: 15px;
+  }
+  .g-canvas {
+    min-height: 200px;
+  }
+}
+.game .generator {
+  padding: 0 0 16px;
+  border: 0;
+  border-bottom: 1px solid #344139;
+  border-radius: 0;
+  margin-bottom: 16px;
+}
+.g-layout {
+  grid-template-columns: minmax(250px, 1fr) minmax(380px, 1.9fr) minmax(
+      235px,
+      0.9fr
+    );
+}
+.g-ref {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  margin: 5px 0;
+}
+.g-ref img {
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+}
+.g-ref select {
+  flex: 1;
+}
+.g-drop {
+  padding: 3px 8px;
+  border: 1px dashed #506453;
+  margin: 10px 0;
+}
+.g-strip {
+  display: flex;
+  gap: 5px;
+  overflow: auto;
+}
+.g-strip button {
+  min-width: 64px;
+  font-size: 11px;
+  padding: 3px;
+}
+.g-strip img {
+  display: block;
+  width: 60px;
+  height: 45px;
+  object-fit: contain;
+}
+.g-stage {
+  position: relative;
+  width: 100%;
+  max-height: 100%;
+  cursor: crosshair;
+}
+.g-stage img,
+.g-stage svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+}
+.g-stage .ghost {
+  opacity: 0.3;
+}
+.g-diff,
+.game details video {
+  width: 100%;
+  max-height: 260px;
+  object-fit: contain;
+}
+.g-reference-compare {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 8px;
+}
+.g-reference-compare figure {
+  margin: 0;
+}
+.g-reference-compare img {
+  width: 100%;
+  height: 160px;
+  object-fit: contain;
+}
+.game .g-canvas:has(.g-stage) {
+  aspect-ratio: auto;
+  min-height: 260px;
+}
+.g-tools input[type="color"] {
+  width: 35px;
+  height: 30px;
+  padding: 0;
+}
+@media (max-width: 940px) {
+  .g-layout {
+    grid-template-columns: 1fr 1fr;
+  }
+  .game aside {
+    max-height: none;
+  }
+}
+@media (max-width: 680px) {
+  .g-layout {
+    display: flex;
+  }
+}

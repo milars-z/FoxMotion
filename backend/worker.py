@@ -58,7 +58,8 @@ class Worker:
                 roles=[f["role"] for f in json.loads(job["input_files_json"])],
             )
             await self.backend.validate(req)
-            run.check()
+            if not job.get("comfy_prompt_id"):
+                run.check()
             path = await self.backend.generate(run)
             if (
                 not private_path and self.cfg.result_dir
@@ -80,13 +81,19 @@ class Worker:
         except Canceled:
             self.store.finish(run.id, "canceled", "已取消")
         except (LostExecution, asyncio.CancelledError) as err:
+            if isinstance(err,asyncio.CancelledError) and not private_path:
+                with self.store.connection() as db:
+                    pending=db.execute("""SELECT 1 FROM jobs j JOIN agent_items i USING(job_id)
+                                         WHERE j.job_id=? AND j.comfy_prompt_id IS NOT NULL""",(run.id,)).fetchone()
+                if pending:raise
             self.store.finish(
                 run.id, "interrupted", "执行中断", "保密执行中断" if private_path else str(err) or "Worker 已停止"
             )
             if isinstance(err, asyncio.CancelledError):
                 raise
         except (InferenceError, ValueError, RuntimeError) as err:
-            self.store.finish(run.id, "failed", "执行失败", "保密任务执行失败" if private_path else str(err))
+            status="interrupted" if job.get("comfy_prompt_id") else "failed"
+            self.store.finish(run.id, status, "执行失败", "保密任务执行失败" if private_path else str(err))
         except Exception as err:  # noqa: BLE001 - isolate backend failures to this job.
             if not private_path:
                 log.error("job=%s error_type=%s", run.id, type(err).__name__)
@@ -101,7 +108,14 @@ class Worker:
                 log.info("job=%s status=%s", run.id, final["status"] if final else "deleted")
 
     async def pulse(self):
+        from backend.game.production import clock_tick
+        previous = time.monotonic()
         while True:
+            current = time.monotonic()
+            if self.cfg.inference_backend == "comfyui":
+                with self.store.connection(True) as db:
+                    clock_tick(db,min(current-previous,10))
+            previous = current
             self.store.heartbeat(self.cfg.inference_backend)
             await asyncio.sleep(2)
 
@@ -119,9 +133,11 @@ class Worker:
 
     async def serve(self):
         with FileLock(str(self.store.root / "worker.lock"), timeout=0):
-            self.store.recover()
+            recovered = self.store.recover()
             next_cleanup = 0.0
             janitor = asyncio.create_task(self.janitor())
+            from backend.game.queue import serve as process_assets
+            asset_worker = asyncio.create_task(process_assets(self.cfg,self.store))
             beat = asyncio.create_task(self.pulse())
             next_idle_check = time.monotonic() + self.cfg.gpu_idle_release_seconds
             try:
@@ -133,12 +149,26 @@ class Worker:
                         next_cleanup = time.monotonic() + 10
                     try:
                         with gpu.claim_lock(self.store):
-                            job = self.store.claim()
+                            job = recovered or self.store.claim()
+                            recovered = None
                     except Timeout:
                         await asyncio.sleep(self.cfg.worker_poll_seconds)
                         continue
                     if job:
-                        await self.execute(job)
+                        telemetry = None
+                        if job["backend"]=="comfyui" and not job["privacy_mode"]:
+                            with self.store.connection() as db:
+                                game = db.execute("SELECT 1 FROM game_dispatch WHERE job_id=?",(job["job_id"],)).fetchone()
+                            if game:
+                                from backend.game.production import monitor
+                                telemetry = asyncio.create_task(monitor(self.store,job["job_id"]))
+                        try:
+                            await self.execute(job)
+                        finally:
+                            if telemetry:
+                                telemetry.cancel()
+                                with suppress(asyncio.CancelledError):
+                                    await telemetry
                         if job.get("privacy_mode"):
                             next_cleanup = 0.0
                         next_idle_check = time.monotonic() + self.cfg.gpu_idle_release_seconds
@@ -152,6 +182,9 @@ class Worker:
                             next_idle_check = time.monotonic() + min(ttl, 5)
                         await asyncio.sleep(self.cfg.worker_poll_seconds)
             finally:
+                asset_worker.cancel()
+                with suppress(asyncio.CancelledError):
+                    await asset_worker
                 janitor.cancel()
                 with suppress(asyncio.CancelledError):
                     await janitor

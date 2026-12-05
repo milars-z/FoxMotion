@@ -106,6 +106,8 @@ def test_unready_config(fixture, case):
     [
         "success",
         "ws_offline",
+        "reattach",
+        "lost_after_restart",
         "bad_output",
         "remote_error",
         "http_error",
@@ -145,6 +147,15 @@ def test_local_protocol(fixture, png, video, scenario):
     deleted = False
     submitted = False
     sub = "h3studio/" + key
+
+    if scenario in ("reattach","lost_after_restart"):
+        store.field(key,"comfy_prompt_id","test-id")
+        run=Run(store,store.get(key))
+        if scenario=="reattach":
+            submitted=True
+            dest=cfg.comfy_dir("output")/sub
+            dest.mkdir(parents=True)
+            (dest/"result.mp4").write_bytes(video)
 
     class WS:
         async def recv(self):
@@ -247,6 +258,13 @@ def test_local_protocol(fixture, png, video, scenario):
     backend = ComfyUIBackend(cfg, httpx.MockTransport(respond), ws)
     caps = asyncio.run(backend.capabilities())
     assert [c.ready for c in caps] == [False, False, True]
+    if scenario in ("reattach","lost_after_restart"):
+        if scenario=="reattach":
+            assert asyncio.run(backend.generate(run)).read_bytes()==video
+        else:
+            with pytest.raises(LostExecution):asyncio.run(backend.generate(run))
+        assert all(method=="GET" for method,_ in calls)
+        return
     if scenario in ("success", "ws_offline"):
         path = asyncio.run(backend.generate(run))
         assert path.read_bytes() == video and path.parent == run.outputs

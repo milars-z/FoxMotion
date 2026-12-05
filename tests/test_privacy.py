@@ -173,12 +173,22 @@ def test_private_rejects_global_or_link(cfg,tmp_path):
     with pytest.raises(RuntimeError):
         privacy.local_dir("/workspace/forbidden-private")
     link=tmp_path/"link"
-    link.symlink_to(tmp_path/"test-target")
+    try:
+        link.symlink_to(tmp_path/"test-target")
+    except OSError as exc:
+        if getattr(exc,"winerror",None)!=1314:
+            raise
+        # Directory junctions exercise Windows reparse-point resolution without elevated symlink rights.
+        import subprocess
+        target=tmp_path/"test-target"
+        target.mkdir()
+        subprocess.run(["cmd","/c","mklink","/J",str(link),str(target)],check=True,capture_output=True)
     with pytest.raises(RuntimeError):
         privacy.local_dir(link/"payload")
 
 @pytest.mark.parametrize("succeed",[True,False])
-def test_comfy_private_worker_with_fake_transport(cfg,client,png,video,tmp_path,monkeypatch,succeed):
+def test_comfy_private_worker_with_fake_transport(cfg,client,png,video,tmp_path,monkeypatch,succeed,operator_auth):
+    client.auth = operator_auth
     from types import SimpleNamespace
     from unittest.mock import AsyncMock
     from backend.inference.comfyui import ComfyUIBackend

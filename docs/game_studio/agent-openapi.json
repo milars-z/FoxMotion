@@ -1,0 +1,3735 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "FoxMotion Game Studio Agent API",
+    "version": "1.0.0"
+  },
+  "paths": {
+    "/api/v1/openapi.json": {
+      "get": {
+        "tags": [
+          "Game Studio Agent v1"
+        ],
+        "summary": "Openapi V1",
+        "operationId": "openapi_v1_api_v1_openapi_json_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "AgentToken": []
+          }
+        ],
+        "x-foxmotion-scope": "read"
+      }
+    },
+    "/api/v1/library": {
+      "get": {
+        "tags": [
+          "Game Studio Agent v1"
+        ],
+        "summary": "Agent Library",
+        "operationId": "agent_library_api_v1_library_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "AgentToken": []
+          }
+        ],
+        "x-foxmotion-scope": "read"
+      }
+    },
+    "/api/v1/projects": {
+      "post": {
+        "tags": [
+          "Game Studio Agent v1"
+        ],
+        "summary": "Agent Project",
+        "operationId": "agent_project_api_v1_projects_post",
+        "security": [
+          {
+            "AgentToken": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 160,
+              "pattern": "^[A-Za-z0-9._:/-]+$",
+              "title": "Idempotency-Key"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Project"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ObjectID"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "x-foxmotion-scope": "library"
+      }
+    },
+    "/api/v1/projects/{project_id}/characters": {
+      "post": {
+        "tags": [
+          "Game Studio Agent v1"
+        ],
+        "summary": "Agent Character",
+        "operationId": "agent_character_api_v1_projects__project_id__characters_post",
+        "security": [
+          {
+            "AgentToken": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "project_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Project Id"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 160,
+              "pattern": "^[A-Za-z0-9._:/-]+$",
+              "title": "Idempotency-Key"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Character"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ObjectID"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "x-foxmotion-scope": "library"
+      }
+    },
+    "/api/v1/characters/{char_id}": {
+      "put": {
+        "tags": [
+          "Game Studio Agent v1"
+        ],
+        "summary": "Agent Update",
+        "operationId": "agent_update_api_v1_characters__char_id__put",
+        "security": [
+          {
+            "AgentToken": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "char_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Char Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Character"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "x-foxmotion-scope": "library"
+      },
+      "get": {
+        "tags": [
+          "Game Studio Agent v1"
+        ],
+        "summary": "Get Character",
+        "operationId": "get_character_api_v1_characters__char_id__get",
+        "security": [
+          {
+            "AgentToken": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "char_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Char Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "x-foxmotion-scope": "read"
+      }
+    },
+    "/api/v1/characters/{char_id}/references": {
+      "post": {
+        "tags": [
+          "Game Studio Agent v1"
+        ],
+        "summary": "Agent Upload",
+        "operationId": "agent_upload_api_v1_characters__char_id__references_post",
+        "security": [
+          {
+            "AgentToken": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "char_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Char Id"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 160,
+              "pattern": "^[A-Za-z0-9._:/-]+$",
+              "title": "Idempotency-Key"
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ObjectID"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "x-foxmotion-scope": "library",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "file"
+                ],
+                "properties": {
+                  "file": {
+                    "type": "string",
+                    "format": "binary"
+                  },
+                  "payload": {
+                    "type": "string",
+                    "description": "Reference JSON (purpose, label, position)"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/references/{ref_id}": {
+      "get": {
+        "tags": [
+          "Game Studio Agent v1"
+        ],
+        "summary": "Agent Content",
+        "operationId": "agent_content_api_v1_references__ref_id__get",
+        "security": [
+          {
+            "AgentToken": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "ref_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Ref Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "File content",
+            "content": {
+              "image/png": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              },
+              "image/jpeg": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              },
+              "image/webp": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "x-foxmotion-scope": "read"
+      },
+      "put": {
+        "tags": [
+          "Game Studio Agent v1"
+        ],
+        "summary": "Agent Edit Reference",
+        "operationId": "agent_edit_reference_api_v1_references__ref_id__put",
+        "security": [
+          {
+            "AgentToken": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "ref_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Ref Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Reference"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "x-foxmotion-scope": "library"
+      },
+      "delete": {
+        "tags": [
+          "Game Studio Agent v1"
+        ],
+        "summary": "Agent Delete Ref",
+        "operationId": "agent_delete_ref_api_v1_references__ref_id__delete",
+        "security": [
+          {
+            "AgentToken": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "ref_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Ref Id"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "x-foxmotion-scope": "library"
+      }
+    },
+    "/api/v1/characters/{char_id}/reference-order": {
+      "put": {
+        "tags": [
+          "Game Studio Agent v1"
+        ],
+        "summary": "Agent Reorder",
+        "operationId": "agent_reorder_api_v1_characters__char_id__reference_order_put",
+        "security": [
+          {
+            "AgentToken": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "char_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Char Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "maxItems": 2000,
+                "title": "Order"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "x-foxmotion-scope": "library"
+      }
+    },
+    "/api/v1/preview": {
+      "post": {
+        "tags": [
+          "Game Studio Agent v1"
+        ],
+        "summary": "Agent Preview",
+        "operationId": "agent_preview_api_v1_preview_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Task"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "AgentToken": []
+          }
+        ],
+        "x-foxmotion-scope": "read"
+      }
+    },
+    "/api/v1/projects/{project_id}": {
+      "get": {
+        "tags": [
+          "Game Studio Agent v1"
+        ],
+        "summary": "Get Project",
+        "operationId": "get_project_api_v1_projects__project_id__get",
+        "security": [
+          {
+            "AgentToken": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "project_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Project Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "x-foxmotion-scope": "read"
+      },
+      "put": {
+        "tags": [
+          "Game Studio Agent v1"
+        ],
+        "summary": "Rename Project",
+        "operationId": "rename_project_api_v1_projects__project_id__put",
+        "security": [
+          {
+            "AgentToken": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "project_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Project Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Project"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ObjectID"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "x-foxmotion-scope": "library"
+      }
+    },
+    "/api/v1/system": {
+      "get": {
+        "tags": [
+          "Game Studio Agent v1"
+        ],
+        "summary": "Agent System",
+        "operationId": "agent_system_api_v1_system_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "AgentToken": []
+          }
+        ],
+        "x-foxmotion-scope": "read"
+      }
+    },
+    "/api/v1/gpu": {
+      "get": {
+        "tags": [
+          "Game Studio Agent v1"
+        ],
+        "summary": "Agent Gpu Status",
+        "operationId": "agent_gpu_status_api_v1_gpu_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "AgentToken": []
+          }
+        ],
+        "x-foxmotion-scope": "read"
+      }
+    },
+    "/api/v1/capabilities": {
+      "get": {
+        "tags": [
+          "Game Studio Agent v1"
+        ],
+        "summary": "Agent Capabilities",
+        "operationId": "agent_capabilities_api_v1_capabilities_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "AgentToken": []
+          }
+        ],
+        "x-foxmotion-scope": "read"
+      }
+    },
+    "/api/v1/models": {
+      "get": {
+        "tags": [
+          "Game Studio Agent v1"
+        ],
+        "summary": "Agent Models",
+        "operationId": "agent_models_api_v1_models_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "AgentToken": []
+          }
+        ],
+        "x-foxmotion-scope": "read"
+      }
+    },
+    "/api/v1/loras": {
+      "get": {
+        "tags": [
+          "Game Studio Agent v1"
+        ],
+        "summary": "Agent Loras",
+        "operationId": "agent_loras_api_v1_loras_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "AgentToken": []
+          }
+        ],
+        "x-foxmotion-scope": "read"
+      }
+    },
+    "/api/v1/tasks/{job_id}": {
+      "get": {
+        "tags": [
+          "Game Studio Agent v1"
+        ],
+        "summary": "Agent Details",
+        "operationId": "agent_details_api_v1_tasks__job_id__get",
+        "security": [
+          {
+            "AgentToken": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "job_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Job Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Job"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "x-foxmotion-scope": "read"
+      }
+    },
+    "/api/v1/tasks/{job_id}/cancel": {
+      "post": {
+        "tags": [
+          "Game Studio Agent v1"
+        ],
+        "summary": "Agent Cancel",
+        "operationId": "agent_cancel_api_v1_tasks__job_id__cancel_post",
+        "security": [
+          {
+            "AgentToken": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "job_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Job Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Job"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "x-foxmotion-scope": "generate"
+      }
+    },
+    "/api/v1/tasks/{job_id}/result": {
+      "get": {
+        "tags": [
+          "Game Studio Agent v1"
+        ],
+        "summary": "Agent Result",
+        "operationId": "agent_result_api_v1_tasks__job_id__result_get",
+        "security": [
+          {
+            "AgentToken": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "job_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Job Id"
+            }
+          },
+          {
+            "name": "download",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": false,
+              "title": "Download"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "File content",
+            "content": {
+              "video/mp4": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              },
+              "video/webm": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "x-foxmotion-scope": "read"
+      }
+    },
+    "/api/v1/costs": {
+      "get": {
+        "tags": [
+          "Game Studio Agent v1"
+        ],
+        "summary": "Agent Get",
+        "operationId": "agent_get_api_v1_costs_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "AgentToken": []
+          }
+        ],
+        "x-foxmotion-scope": "read"
+      }
+    },
+    "/api/v1/characters/{char_id}/export": {
+      "get": {
+        "tags": [
+          "Game Studio Agent v1"
+        ],
+        "summary": "Agent Export",
+        "operationId": "agent_export_api_v1_characters__char_id__export_get",
+        "security": [
+          {
+            "AgentToken": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "char_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Char Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "File content",
+            "content": {
+              "application/zip": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "x-foxmotion-scope": "read"
+      }
+    },
+    "/api/v1/queue": {
+      "get": {
+        "tags": [
+          "Game Studio Agent v1"
+        ],
+        "summary": "Queue",
+        "operationId": "queue_api_v1_queue_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "AgentToken": []
+          }
+        ],
+        "x-foxmotion-scope": "read"
+      }
+    },
+    "/api/v1/batches": {
+      "post": {
+        "tags": [
+          "Game Studio Agent v1"
+        ],
+        "summary": "Batch",
+        "operationId": "batch_api_v1_batches_post",
+        "security": [
+          {
+            "AgentToken": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 160,
+              "pattern": "^[A-Za-z0-9._:/-]+$",
+              "title": "Idempotency-Key"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Batch"
+              }
+            }
+          }
+        },
+        "responses": {
+          "202": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Receipt"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "x-foxmotion-scope": "generate"
+      },
+      "get": {
+        "tags": [
+          "Game Studio Agent v1"
+        ],
+        "summary": "Listing",
+        "operationId": "listing_api_v1_batches_get",
+        "security": [
+          {
+            "AgentToken": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/BatchInfo"
+                  },
+                  "title": "Response Listing Api V1 Batches Get"
+                }
+              }
+            }
+          }
+        },
+        "x-foxmotion-scope": "read"
+      }
+    },
+    "/api/v1/animations": {
+      "post": {
+        "tags": [
+          "Game Studio Agent v1"
+        ],
+        "summary": "Single",
+        "operationId": "single_api_v1_animations_post",
+        "security": [
+          {
+            "AgentToken": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 160,
+              "pattern": "^[A-Za-z0-9._:/-]+$",
+              "title": "Idempotency-Key"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Batch"
+              }
+            }
+          }
+        },
+        "responses": {
+          "202": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Receipt"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "x-foxmotion-scope": "generate"
+      }
+    },
+    "/api/v1/workflows": {
+      "get": {
+        "tags": [
+          "Game Studio Agent v1"
+        ],
+        "summary": "Workflows",
+        "operationId": "workflows_api_v1_workflows_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "AgentToken": []
+          }
+        ],
+        "x-foxmotion-scope": "read"
+      }
+    },
+    "/api/v1/batches/{batch_id}": {
+      "get": {
+        "tags": [
+          "Game Studio Agent v1"
+        ],
+        "summary": "Status",
+        "operationId": "status_api_v1_batches__batch_id__get",
+        "security": [
+          {
+            "AgentToken": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "batch_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Batch Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BatchState"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "x-foxmotion-scope": "read"
+      },
+      "patch": {
+        "tags": [
+          "Game Studio Agent v1"
+        ],
+        "summary": "Control",
+        "operationId": "control_api_v1_batches__batch_id__patch",
+        "security": [
+          {
+            "AgentToken": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "batch_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Batch Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BatchControl"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BatchState"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "x-foxmotion-scope": "generate"
+      }
+    },
+    "/api/v1/tasks/{job_id}/retry": {
+      "post": {
+        "tags": [
+          "Game Studio Agent v1"
+        ],
+        "summary": "Retry",
+        "operationId": "retry_api_v1_tasks__job_id__retry_post",
+        "security": [
+          {
+            "AgentToken": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "job_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Job Id"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 160,
+              "pattern": "^[A-Za-z0-9._:/-]+$",
+              "title": "Idempotency-Key"
+            }
+          }
+        ],
+        "responses": {
+          "202": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "x-foxmotion-scope": "generate"
+      }
+    },
+    "/api/v1/tasks/{job_id}/versions": {
+      "get": {
+        "tags": [
+          "Game Studio Agent v1"
+        ],
+        "summary": "Versions",
+        "operationId": "versions_api_v1_tasks__job_id__versions_get",
+        "security": [
+          {
+            "AgentToken": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "job_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Job Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Version"
+                  },
+                  "title": "Response Versions Api V1 Tasks  Job Id  Versions Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "x-foxmotion-scope": "read"
+      }
+    },
+    "/api/v1/assets/{asset_id}/quality": {
+      "get": {
+        "tags": [
+          "Game Studio Agent v1"
+        ],
+        "summary": "Quality",
+        "operationId": "quality_api_v1_assets__asset_id__quality_get",
+        "security": [
+          {
+            "AgentToken": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "asset_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Asset Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Quality"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "x-foxmotion-scope": "read"
+      }
+    },
+    "/api/v1/assets/{asset_id}/contact.jpg": {
+      "get": {
+        "tags": [
+          "Game Studio Agent v1"
+        ],
+        "summary": "Contact",
+        "operationId": "contact_api_v1_assets__asset_id__contact_jpg_get",
+        "security": [
+          {
+            "AgentToken": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "asset_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Asset Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "File content",
+            "content": {
+              "image/jpeg": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "x-foxmotion-scope": "read"
+      }
+    },
+    "/api/v1/assets/{asset_id}/feedback": {
+      "post": {
+        "tags": [
+          "Game Studio Agent v1"
+        ],
+        "summary": "Feedback",
+        "operationId": "feedback_api_v1_assets__asset_id__feedback_post",
+        "security": [
+          {
+            "AgentToken": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "asset_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Asset Id"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 160,
+              "pattern": "^[A-Za-z0-9._:/-]+$",
+              "title": "Idempotency-Key"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Feedback"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ObjectID"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "x-foxmotion-scope": "feedback"
+      },
+      "get": {
+        "tags": [
+          "Game Studio Agent v1"
+        ],
+        "summary": "Findings",
+        "operationId": "findings_api_v1_assets__asset_id__feedback_get",
+        "security": [
+          {
+            "AgentToken": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "asset_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Asset Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "x-foxmotion-scope": "read"
+      }
+    },
+    "/api/v1/batches/{batch_id}/export": {
+      "get": {
+        "tags": [
+          "Game Studio Agent v1"
+        ],
+        "summary": "Export",
+        "operationId": "export_api_v1_batches__batch_id__export_get",
+        "security": [
+          {
+            "AgentToken": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "batch_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Batch Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "File content",
+            "content": {
+              "application/zip": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "x-foxmotion-scope": "read"
+      }
+    },
+    "/api/v1/assets": {
+      "get": {
+        "tags": [
+          "Game Studio Agent v1"
+        ],
+        "summary": "Agent Assets",
+        "operationId": "agent_assets_api_v1_assets_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "AgentToken": []
+          }
+        ],
+        "x-foxmotion-scope": "read"
+      }
+    },
+    "/api/v1/tasks/{job_id}/process": {
+      "post": {
+        "tags": [
+          "Game Studio Agent v1"
+        ],
+        "summary": "Agent Submit",
+        "operationId": "agent_submit_api_v1_tasks__job_id__process_post",
+        "security": [
+          {
+            "AgentToken": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "job_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Job Id"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 160,
+              "pattern": "^[A-Za-z0-9._:/-]+$",
+              "title": "Idempotency-Key"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Recipe"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ObjectID"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "x-foxmotion-scope": "process"
+      }
+    },
+    "/api/v1/assets/{asset_id}/{member}": {
+      "get": {
+        "tags": [
+          "Game Studio Agent v1"
+        ],
+        "summary": "Agent Download",
+        "operationId": "agent_download_api_v1_assets__asset_id___member__get",
+        "security": [
+          {
+            "AgentToken": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "asset_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Asset Id"
+            }
+          },
+          {
+            "name": "member",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Member"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "File content",
+            "content": {
+              "application/zip": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              },
+              "image/png": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              },
+              "image/gif": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              },
+              "image/webp": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              },
+              "image/jpeg": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              },
+              "text/plain": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "x-foxmotion-scope": "read"
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Attempt": {
+        "properties": {
+          "job_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Job Id"
+          },
+          "attempt": {
+            "type": "integer",
+            "title": "Attempt"
+          },
+          "status": {
+            "type": "string",
+            "title": "Status"
+          },
+          "started": {
+            "type": "string",
+            "title": "Started"
+          },
+          "ended": {
+            "type": "string",
+            "title": "Ended"
+          },
+          "seconds": {
+            "type": "number",
+            "title": "Seconds"
+          },
+          "engine_seconds": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Engine Seconds"
+          },
+          "rate": {
+            "type": "number",
+            "title": "Rate"
+          },
+          "cost": {
+            "type": "number",
+            "title": "Cost"
+          },
+          "error": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Error"
+          },
+          "backend": {
+            "type": "string",
+            "title": "Backend"
+          }
+        },
+        "type": "object",
+        "required": [
+          "job_id",
+          "attempt",
+          "status",
+          "started",
+          "ended",
+          "seconds",
+          "rate",
+          "cost",
+          "error",
+          "backend"
+        ],
+        "title": "Attempt"
+      },
+      "Batch": {
+        "properties": {
+          "tasks": {
+            "items": {
+              "$ref": "#/components/schemas/Task"
+            },
+            "type": "array",
+            "maxItems": 32,
+            "minItems": 1,
+            "title": "Tasks"
+          },
+          "tier": {
+            "type": "string",
+            "enum": [
+              "draft",
+              "production",
+              "custom"
+            ],
+            "title": "Tier",
+            "default": "draft"
+          },
+          "max_tasks": {
+            "type": "integer",
+            "maximum": 32.0,
+            "minimum": 1.0,
+            "title": "Max Tasks",
+            "default": 32
+          },
+          "gpu_hours": {
+            "type": "number",
+            "maximum": 24.0,
+            "exclusiveMinimum": 0.0,
+            "title": "Gpu Hours"
+          },
+          "max_retries": {
+            "type": "integer",
+            "maximum": 3.0,
+            "minimum": 0.0,
+            "title": "Max Retries",
+            "default": 0
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "tasks",
+          "gpu_hours"
+        ],
+        "title": "Batch"
+      },
+      "BatchControl": {
+        "properties": {
+          "paused": {
+            "type": "boolean",
+            "title": "Paused"
+          },
+          "gpu_hours": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": 24.0,
+                "exclusiveMinimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Gpu Hours"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "paused"
+        ],
+        "title": "BatchControl"
+      },
+      "BatchInfo": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "created": {
+            "type": "string",
+            "title": "Created"
+          },
+          "tier": {
+            "type": "string",
+            "enum": [
+              "draft",
+              "production",
+              "custom"
+            ],
+            "title": "Tier"
+          },
+          "paused": {
+            "type": "boolean",
+            "title": "Paused"
+          },
+          "budget": {
+            "type": "number",
+            "title": "Budget",
+            "description": "GPU worker wall-time budget, seconds"
+          },
+          "max_retries": {
+            "type": "integer",
+            "title": "Max Retries"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "created",
+          "tier",
+          "paused",
+          "budget",
+          "max_retries"
+        ],
+        "title": "BatchInfo"
+      },
+      "BatchState": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "created": {
+            "type": "string",
+            "title": "Created"
+          },
+          "tier": {
+            "type": "string",
+            "enum": [
+              "draft",
+              "production",
+              "custom"
+            ],
+            "title": "Tier"
+          },
+          "paused": {
+            "type": "boolean",
+            "title": "Paused"
+          },
+          "budget": {
+            "type": "number",
+            "title": "Budget",
+            "description": "GPU worker wall-time budget, seconds"
+          },
+          "max_retries": {
+            "type": "integer",
+            "title": "Max Retries"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "active",
+              "completed",
+              "failed",
+              "paused",
+              "budget_exhausted"
+            ],
+            "title": "Status"
+          },
+          "tasks": {
+            "items": {
+              "$ref": "#/components/schemas/Progress"
+            },
+            "type": "array",
+            "title": "Tasks"
+          },
+          "attempts": {
+            "items": {
+              "$ref": "#/components/schemas/Attempt"
+            },
+            "type": "array",
+            "title": "Attempts"
+          },
+          "gpu_seconds": {
+            "type": "number",
+            "title": "Gpu Seconds"
+          },
+          "cost": {
+            "type": "number",
+            "title": "Cost"
+          },
+          "failed_cost": {
+            "type": "number",
+            "title": "Failed Cost"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "created",
+          "tier",
+          "paused",
+          "budget",
+          "max_retries",
+          "status",
+          "tasks",
+          "attempts",
+          "gpu_seconds",
+          "cost",
+          "failed_cost"
+        ],
+        "title": "BatchState"
+      },
+      "Character": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "maxLength": 80,
+            "minLength": 1,
+            "pattern": ".*\\S.*",
+            "title": "Name"
+          },
+          "style": {
+            "type": "string",
+            "maxLength": 800,
+            "title": "Style",
+            "default": ""
+          },
+          "proportions": {
+            "type": "string",
+            "maxLength": 800,
+            "title": "Proportions",
+            "default": ""
+          },
+          "weapon": {
+            "type": "string",
+            "maxLength": 800,
+            "title": "Weapon",
+            "default": ""
+          },
+          "view": {
+            "type": "string",
+            "maxLength": 800,
+            "title": "View",
+            "default": "2D 侧视"
+          },
+          "prompt": {
+            "type": "string",
+            "maxLength": 800,
+            "title": "Prompt",
+            "default": ""
+          },
+          "background": {
+            "type": "string",
+            "pattern": "^#[a-fA-F0-9]{6}$",
+            "title": "Background",
+            "default": "#00ff00"
+          },
+          "width": {
+            "type": "integer",
+            "maximum": 2048.0,
+            "minimum": 8.0,
+            "title": "Width",
+            "default": 256
+          },
+          "pivot": {
+            "prefixItems": [
+              {
+                "type": "number",
+                "maximum": 1.0,
+                "minimum": 0.0
+              },
+              {
+                "type": "number",
+                "maximum": 1.0,
+                "minimum": 0.0
+              }
+            ],
+            "type": "array",
+            "maxItems": 2,
+            "minItems": 2,
+            "title": "Pivot",
+            "default": [
+              0.5,
+              1
+            ]
+          },
+          "profile": {
+            "type": "string",
+            "title": "Profile",
+            "default": "workflow_default"
+          },
+          "lora": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Lora"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "name"
+        ],
+        "title": "Character"
+      },
+      "Feedback": {
+        "properties": {
+          "findings": {
+            "items": {
+              "$ref": "#/components/schemas/Finding"
+            },
+            "type": "array",
+            "maxItems": 30,
+            "minItems": 1,
+            "title": "Findings"
+          },
+          "suggestion": {
+            "type": "string",
+            "maxLength": 2000,
+            "title": "Suggestion",
+            "default": ""
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "findings"
+        ],
+        "title": "Feedback"
+      },
+      "Finding": {
+        "properties": {
+          "check": {
+            "type": "string",
+            "enum": [
+              "appearance",
+              "weapon",
+              "action",
+              "gait",
+              "loop",
+              "duplicates",
+              "background",
+              "alpha",
+              "position",
+              "size"
+            ],
+            "title": "Check"
+          },
+          "result": {
+            "type": "string",
+            "enum": [
+              "pass",
+              "issue",
+              "uncertain"
+            ],
+            "title": "Result"
+          },
+          "remedy": {
+            "type": "string",
+            "enum": [
+              "none",
+              "postprocess",
+              "regenerate",
+              "human_review"
+            ],
+            "title": "Remedy"
+          },
+          "frames": {
+            "items": {
+              "type": "integer",
+              "exclusiveMaximum": 128.0,
+              "minimum": 0.0
+            },
+            "type": "array",
+            "maxItems": 128,
+            "title": "Frames"
+          },
+          "detail": {
+            "type": "string",
+            "maxLength": 1200,
+            "minLength": 1,
+            "title": "Detail"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "check",
+          "result",
+          "remedy",
+          "detail"
+        ],
+        "title": "Finding"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "InputFile": {
+        "properties": {
+          "role": {
+            "type": "string",
+            "enum": [
+              "first_frame",
+              "last_frame",
+              "ref_image",
+              "ref_video",
+              "ref_audio"
+            ],
+            "title": "Role"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "size": {
+            "type": "integer",
+            "title": "Size"
+          },
+          "mime": {
+            "type": "string",
+            "title": "Mime"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "role",
+          "name",
+          "size",
+          "mime"
+        ],
+        "title": "InputFile"
+      },
+      "Item": {
+        "properties": {
+          "job_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Job Id"
+          },
+          "asset_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Asset Id"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "job_id",
+          "asset_id"
+        ],
+        "title": "Item"
+      },
+      "Job": {
+        "properties": {
+          "privacy_mode": {
+            "type": "boolean",
+            "title": "Privacy Mode",
+            "default": false
+          },
+          "privacy_cleanup_pending": {
+            "type": "boolean",
+            "title": "Privacy Cleanup Pending",
+            "default": false
+          },
+          "job_id": {
+            "type": "string",
+            "title": "Job Id"
+          },
+          "mode": {
+            "type": "string",
+            "enum": [
+              "text",
+              "image",
+              "reference"
+            ],
+            "title": "Mode"
+          },
+          "prompt": {
+            "type": "string",
+            "title": "Prompt"
+          },
+          "parameters": {
+            "$ref": "#/components/schemas/Parameters"
+          },
+          "input_files": {
+            "items": {
+              "$ref": "#/components/schemas/InputFile"
+            },
+            "type": "array",
+            "title": "Input Files"
+          },
+          "backend": {
+            "type": "string",
+            "enum": [
+              "mock",
+              "comfyui"
+            ],
+            "title": "Backend"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "queued",
+              "running",
+              "completed",
+              "failed",
+              "canceled",
+              "interrupted"
+            ],
+            "title": "Status"
+          },
+          "stage": {
+            "type": "string",
+            "title": "Stage"
+          },
+          "created_at": {
+            "type": "string",
+            "title": "Created At"
+          },
+          "started_at": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Started At"
+          },
+          "finished_at": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Finished At"
+          },
+          "error_message": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Error Message"
+          },
+          "comfy_prompt_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Comfy Prompt Id"
+          },
+          "cancel_requested": {
+            "type": "boolean",
+            "title": "Cancel Requested"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "job_id",
+          "mode",
+          "prompt",
+          "parameters",
+          "input_files",
+          "backend",
+          "status",
+          "stage",
+          "created_at",
+          "started_at",
+          "finished_at",
+          "error_message",
+          "comfy_prompt_id",
+          "cancel_requested"
+        ],
+        "title": "Job"
+      },
+      "ObjectID": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id"
+        ],
+        "title": "ObjectID"
+      },
+      "Parameters": {
+        "properties": {
+          "duration": {
+            "type": "number",
+            "maximum": 600.0,
+            "exclusiveMinimum": 0.0,
+            "title": "Duration"
+          },
+          "resolution": {
+            "type": "string",
+            "pattern": "^[1-9]\\d{1,3}x[1-9]\\d{1,3}$",
+            "title": "Resolution"
+          },
+          "seed": {
+            "type": "integer",
+            "maximum": 2147483647.0,
+            "minimum": -1.0,
+            "title": "Seed"
+          },
+          "steps": {
+            "type": "integer",
+            "maximum": 200.0,
+            "minimum": 1.0,
+            "title": "Steps"
+          },
+          "preset": {
+            "type": "string",
+            "maxLength": 100,
+            "minLength": 1,
+            "title": "Preset"
+          },
+          "model_profile_id": {
+            "type": "string",
+            "title": "Model Profile Id",
+            "default": "workflow_default"
+          },
+          "lora_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Lora Id"
+          },
+          "lora_strength": {
+            "type": "number",
+            "maximum": 1.5,
+            "minimum": 0.0,
+            "title": "Lora Strength",
+            "default": 0
+          },
+          "sampler": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 80
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sampler"
+          },
+          "scheduler": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 80
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Scheduler"
+          },
+          "shift": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Shift"
+          },
+          "turbo_enabled": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Turbo Enabled"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "duration",
+          "resolution",
+          "seed",
+          "steps",
+          "preset"
+        ],
+        "title": "Parameters"
+      },
+      "Policy": {
+        "properties": {
+          "paused": {
+            "type": "boolean",
+            "title": "Paused"
+          },
+          "hourly": {
+            "type": "number",
+            "maximum": 10000.0,
+            "minimum": 0.0,
+            "title": "Hourly"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "paused",
+          "hourly"
+        ],
+        "title": "Policy"
+      },
+      "Progress": {
+        "properties": {
+          "job_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Job Id"
+          },
+          "asset_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Asset Id"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "queued",
+              "running",
+              "completed",
+              "failed",
+              "canceled",
+              "interrupted"
+            ],
+            "title": "Status"
+          },
+          "stage": {
+            "type": "string",
+            "title": "Stage"
+          },
+          "error_message": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Error Message"
+          },
+          "started_at": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Started At"
+          },
+          "finished_at": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Finished At"
+          },
+          "backend": {
+            "type": "string",
+            "enum": [
+              "comfyui",
+              "mock"
+            ],
+            "title": "Backend"
+          },
+          "asset_status": {
+            "type": "string",
+            "enum": [
+              "queued",
+              "running",
+              "completed",
+              "failed"
+            ],
+            "title": "Asset Status"
+          },
+          "asset_stage": {
+            "type": "string",
+            "title": "Asset Stage"
+          },
+          "cpu_seconds": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Cpu Seconds"
+          },
+          "cpu_started": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Cpu Started"
+          },
+          "cpu_ended": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Cpu Ended"
+          },
+          "attempt": {
+            "type": "integer",
+            "title": "Attempt"
+          },
+          "gpu": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Gpu"
+          },
+          "vram_mib": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Vram Mib"
+          },
+          "ram_mib": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ram Mib"
+          },
+          "parameters": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Parameters"
+          }
+        },
+        "type": "object",
+        "required": [
+          "job_id",
+          "asset_id",
+          "status",
+          "stage",
+          "error_message",
+          "started_at",
+          "finished_at",
+          "backend",
+          "asset_status",
+          "asset_stage",
+          "cpu_seconds",
+          "attempt",
+          "gpu",
+          "vram_mib",
+          "ram_mib",
+          "parameters"
+        ],
+        "title": "Progress"
+      },
+      "Project": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "maxLength": 80,
+            "minLength": 1,
+            "pattern": ".*\\S.*",
+            "title": "Name"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "name"
+        ],
+        "title": "Project"
+      },
+      "Quality": {
+        "properties": {
+          "asset_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Asset Id"
+          },
+          "job_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Job Id"
+          },
+          "status": {
+            "type": "string",
+            "title": "Status"
+          },
+          "stage": {
+            "type": "string",
+            "title": "Stage"
+          },
+          "recipe": {
+            "$ref": "#/components/schemas/Recipe"
+          },
+          "human_accepted": {
+            "type": "boolean",
+            "title": "Human Accepted"
+          },
+          "references": {
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "type": "array",
+            "title": "References"
+          },
+          "summary": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Summary"
+          }
+        },
+        "type": "object",
+        "required": [
+          "asset_id",
+          "job_id",
+          "status",
+          "stage",
+          "recipe",
+          "human_accepted",
+          "references",
+          "summary"
+        ],
+        "title": "Quality"
+      },
+      "Receipt": {
+        "properties": {
+          "batch_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Batch Id"
+          },
+          "tasks": {
+            "items": {
+              "$ref": "#/components/schemas/Item"
+            },
+            "type": "array",
+            "title": "Tasks"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "batch_id",
+          "tasks"
+        ],
+        "title": "Receipt"
+      },
+      "Recipe": {
+        "properties": {
+          "animation_name": {
+            "type": "string",
+            "maxLength": 80,
+            "minLength": 1,
+            "pattern": "^[\\w -]+$",
+            "title": "Animation Name",
+            "default": "idle"
+          },
+          "count": {
+            "type": "integer",
+            "maximum": 128.0,
+            "minimum": 1.0,
+            "title": "Count",
+            "default": 16
+          },
+          "sample_fps": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": 120.0,
+                "exclusiveMinimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sample Fps"
+          },
+          "start": {
+            "type": "number",
+            "maximum": 600.0,
+            "minimum": 0.0,
+            "title": "Start",
+            "default": 0
+          },
+          "end": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": 600.0,
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "End"
+          },
+          "times": {
+            "items": {
+              "type": "number",
+              "maximum": 600.0,
+              "minimum": 0.0
+            },
+            "type": "array",
+            "maxItems": 128,
+            "title": "Times"
+          },
+          "fps": {
+            "type": "number",
+            "maximum": 60.0,
+            "minimum": 1.0,
+            "title": "Fps",
+            "default": 12
+          },
+          "loop": {
+            "type": "boolean",
+            "title": "Loop",
+            "default": true
+          },
+          "remove_loop_duplicate": {
+            "type": "boolean",
+            "title": "Remove Loop Duplicate",
+            "default": true
+          },
+          "key": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^#[0-9A-Fa-f]{6}$"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Key",
+            "default": "#00ff00"
+          },
+          "tolerance": {
+            "type": "integer",
+            "maximum": 255.0,
+            "minimum": 0.0,
+            "title": "Tolerance",
+            "default": 64
+          },
+          "softness": {
+            "type": "integer",
+            "maximum": 255.0,
+            "minimum": 0.0,
+            "title": "Softness",
+            "default": 32
+          },
+          "despill": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Despill",
+            "default": 0
+          },
+          "border_only": {
+            "type": "boolean",
+            "title": "Border Only",
+            "default": true
+          },
+          "segmentation": {
+            "type": "string",
+            "enum": [
+              "color",
+              "u2netp",
+              "u2netp_color",
+              "light_matte"
+            ],
+            "title": "Segmentation",
+            "default": "color"
+          },
+          "floor_cleanup": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Floor Cleanup",
+            "default": 1
+          },
+          "temporal": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Temporal",
+            "default": 0
+          },
+          "align": {
+            "type": "string",
+            "enum": [
+              "none",
+              "root_x",
+              "feet"
+            ],
+            "title": "Align",
+            "default": "none"
+          },
+          "pivot": {
+            "prefixItems": [
+              {
+                "type": "number",
+                "maximum": 1.0,
+                "minimum": 0.0
+              },
+              {
+                "type": "number",
+                "maximum": 1.0,
+                "minimum": 0.0
+              }
+            ],
+            "type": "array",
+            "maxItems": 2,
+            "minItems": 2,
+            "title": "Pivot",
+            "default": [
+              0.5,
+              1
+            ]
+          },
+          "mirror": {
+            "type": "boolean",
+            "title": "Mirror",
+            "default": false
+          },
+          "width": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 2048.0,
+                "minimum": 8.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Width"
+          },
+          "square_size": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 2048.0,
+                "minimum": 8.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Square Size"
+          },
+          "order": {
+            "items": {
+              "type": "integer",
+              "exclusiveMaximum": 128.0,
+              "minimum": 0.0
+            },
+            "type": "array",
+            "maxItems": 128,
+            "title": "Order"
+          },
+          "durations": {
+            "items": {
+              "type": "integer",
+              "maximum": 60000.0,
+              "minimum": 10.0
+            },
+            "type": "array",
+            "maxItems": 128,
+            "title": "Durations"
+          },
+          "offsets": {
+            "additionalProperties": {
+              "prefixItems": [
+                {
+                  "type": "integer",
+                  "maximum": 2048.0,
+                  "minimum": -2048.0
+                },
+                {
+                  "type": "integer",
+                  "maximum": 2048.0,
+                  "minimum": -2048.0
+                }
+              ],
+              "type": "array",
+              "maxItems": 2,
+              "minItems": 2
+            },
+            "type": "object",
+            "maxProperties": 128,
+            "title": "Offsets"
+          },
+          "events": {
+            "additionalProperties": {
+              "type": "string",
+              "maxLength": 100,
+              "minLength": 1
+            },
+            "type": "object",
+            "maxProperties": 128,
+            "title": "Events"
+          },
+          "columns": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 128.0,
+                "minimum": 1.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Columns"
+          },
+          "rows": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 128.0,
+                "minimum": 1.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rows"
+          },
+          "padding": {
+            "type": "integer",
+            "maximum": 64.0,
+            "minimum": 0.0,
+            "title": "Padding",
+            "default": 0
+          },
+          "sheet_width": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 16384.0,
+                "minimum": 8.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sheet Width"
+          },
+          "sheet_height": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 16384.0,
+                "minimum": 8.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sheet Height"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "Recipe"
+      },
+      "Reference": {
+        "properties": {
+          "purpose": {
+            "type": "string",
+            "enum": [
+              "main",
+              "front",
+              "side",
+              "back",
+              "weapon",
+              "clothing",
+              "effect",
+              "pose",
+              "start",
+              "end"
+            ],
+            "title": "Purpose",
+            "default": "main"
+          },
+          "label": {
+            "type": "string",
+            "maxLength": 100,
+            "title": "Label",
+            "default": ""
+          },
+          "position": {
+            "type": "integer",
+            "maximum": 100000.0,
+            "minimum": 0.0,
+            "title": "Position",
+            "default": 0
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "Reference"
+      },
+      "Review": {
+        "properties": {
+          "accepted": {
+            "type": "boolean",
+            "title": "Accepted"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "accepted"
+        ],
+        "title": "Review"
+      },
+      "Task": {
+        "properties": {
+          "character_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Character Id"
+          },
+          "description": {
+            "type": "string",
+            "maxLength": 2000,
+            "minLength": 1,
+            "title": "Description"
+          },
+          "stages": {
+            "type": "string",
+            "maxLength": 800,
+            "title": "Stages",
+            "default": ""
+          },
+          "direction": {
+            "type": "string",
+            "enum": [
+              "左",
+              "右"
+            ],
+            "title": "Direction",
+            "default": "右"
+          },
+          "displacement": {
+            "type": "boolean",
+            "title": "Displacement",
+            "default": false
+          },
+          "fixed_root": {
+            "type": "boolean",
+            "title": "Fixed Root",
+            "default": true
+          },
+          "effects": {
+            "type": "string",
+            "maxLength": 800,
+            "title": "Effects",
+            "default": ""
+          },
+          "constraints": {
+            "type": "boolean",
+            "title": "Constraints",
+            "default": true
+          },
+          "reuse_start": {
+            "type": "boolean",
+            "title": "Reuse Start",
+            "default": false
+          },
+          "route": {
+            "type": "string",
+            "enum": [
+              "auto",
+              "image",
+              "reference"
+            ],
+            "title": "Route",
+            "default": "auto"
+          },
+          "references": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "type": "array",
+                "maxItems": 9
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "References"
+          },
+          "profile": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Profile"
+          },
+          "lora": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Lora"
+          },
+          "strength": {
+            "type": "number",
+            "maximum": 1.5,
+            "minimum": 0.0,
+            "title": "Strength",
+            "default": 0.8
+          },
+          "prompt_override": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 4000,
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Prompt Override"
+          },
+          "duration": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": 600.0,
+                "exclusiveMinimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Duration"
+          },
+          "resolution": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^[1-9][0-9]{0,4}x[1-9][0-9]{0,4}$"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Resolution"
+          },
+          "steps": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 1000.0,
+                "minimum": 1.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Steps"
+          },
+          "seed": {
+            "type": "integer",
+            "maximum": 2147483647.0,
+            "minimum": -1.0,
+            "title": "Seed",
+            "default": -1
+          },
+          "recipe": {
+            "$ref": "#/components/schemas/Recipe"
+          },
+          "priority": {
+            "type": "integer",
+            "maximum": 9.0,
+            "minimum": 0.0,
+            "title": "Priority",
+            "default": 0
+          },
+          "retries": {
+            "type": "integer",
+            "maximum": 3.0,
+            "minimum": 0.0,
+            "title": "Retries",
+            "default": 0
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "character_id",
+          "description"
+        ],
+        "title": "Task"
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "ctx": {
+            "type": "object",
+            "title": "Context"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
+      },
+      "Version": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "created": {
+            "type": "string",
+            "title": "Created"
+          },
+          "status": {
+            "type": "string",
+            "title": "Status"
+          },
+          "stage": {
+            "type": "string",
+            "title": "Stage"
+          },
+          "accepted": {
+            "type": "boolean",
+            "title": "Accepted"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "created",
+          "status",
+          "stage",
+          "accepted"
+        ],
+        "title": "Version"
+      }
+    },
+    "securitySchemes": {
+      "AgentToken": {
+        "type": "http",
+        "scheme": "bearer"
+      }
+    }
+  }
+}

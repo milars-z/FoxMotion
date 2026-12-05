@@ -1,0 +1,26 @@
+project:
+  name: 狐法师候选动作
+tier: draft
+gpu_hours: 0.45
+max_tasks: 4
+max_retries: 0
+characters:
+  - character:
+      name: 狐法师
+      weapon: 青绿色水晶法杖，保持握持位置与杖头圆环
+      view: 原画三分之四侧视
+      background: "#00ff00"
+    images:
+      - path: ../../data/game-smoke/fox/green.png
+        purpose: main
+        label: 狐法师全身原画
+    actions:
+      - description: 原地呼吸，尾巴轻摆，回到起始姿势
+        recipe: {animation_name: idle, loop: true}
+      - description: 镜头固定，原地走一整步，左右脚交替承重
+        recipe: {animation_name: walk, loop: true}
+      - description: 双手持杖，向前挥击一次，收招
+        recipe: {animation_name: attack, loop: false}
+      - description: 举杖吟唱，杖尖发光后恢复站姿
+        stages: 准备、吟唱、释放、恢复
+        recipe: {animation_name: cast, loop: false}

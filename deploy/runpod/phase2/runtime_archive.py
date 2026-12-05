@@ -1,7 +1,6 @@
 """Offline runtime layers for a matching Pod image and pinned source checkouts."""
 import argparse
 from datetime import datetime, timezone
-import fcntl
 import hashlib
 import json
 import os
@@ -194,6 +193,7 @@ def main():
     if not args.id or not re.fullmatch(r"[0-9]{8}T[0-9]{6}Z-[a-f0-9]{8}", args.id):
         p.error("Expected a backup ID")
     with (args.runtime.parent/".foxmotion-runtime-restore.lock").open("a") as lock:
+        import fcntl  # Only the Linux activation command needs an advisory lock.
         fcntl.flock(lock, fcntl.LOCK_EX)
         restore(args, root / args.id)
 

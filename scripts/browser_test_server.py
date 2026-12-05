@@ -17,7 +17,7 @@ def main():
             "INFERENCE_BACKEND": "mock",
             "DATA_DIR": data,
             "STUDIO_HOST": "127.0.0.1",
-            "STUDIO_PORT": "17860",
+            "STUDIO_PORT": os.environ.get("FOXMOTION_E2E_PORT","17860"),
             "MOCK_STAGE_SECONDS": "0.7",
         }
         worker = subprocess.Popen([sys.executable, "-m", "backend.worker"], env=env)

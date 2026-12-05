@@ -178,11 +178,12 @@ def test_oversize_file_rolls_back(cfg):
         assert not list((cfg.data_dir / "inputs").iterdir())
 
 
-def test_missing_workflow_and_remote_url(cfg):
+def test_missing_workflow_and_remote_url(cfg, operator_auth):
     with pytest.raises(ValidationError):
         Settings(comfyui_url="http://example.org:8188")
     cfg.inference_backend = "comfyui"
     with TestClient(create_app(cfg), base_url="http://localhost") as client:
+        client.auth = operator_auth
         assert all(
             not c["ready"] and "NOT_CONFIGURED" in c["reason"]
             for c in client.get("/api/capabilities").json()["modes"]

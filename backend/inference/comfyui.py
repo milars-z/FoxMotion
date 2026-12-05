@@ -20,11 +20,12 @@ from backend.models.jobs import (
     Request,
     validate_request,
 )
+from backend.game.video import copy_silent, disconnect_audio
 from backend.models.registry import DEFAULT_PROFILE, manifest_path
-from backend.services.files import inside, validate_media
 from backend.services import privacy
-from . import private_comfy
+from backend.services.files import inside, validate_media
 
+from . import private_comfy
 from .base import Canceled, InferenceBackend, InferenceError, LostExecution
 from .workflow import WorkflowAdapter, demand, safe_relative
 
@@ -181,16 +182,26 @@ class ComfyUIBackend(InferenceBackend):
         src = inside(self.cfg.comfy_dir("output"), sub, f["filename"])
         dest = run.outputs / f"{uuid4()}{src.suffix.lower()}"
         demand(src.is_file(), "ComfyUI 结果文件不存在")
-        await asyncio.to_thread(private_comfy.copy_video if run.private_path else shutil.copyfile, src, dest)
+        copier = private_comfy.copy_video if run.private_path else shutil.copyfile
+        if not run.private_path:
+            with run.store.connection() as db:
+                if db.execute('SELECT 1 FROM game_assets WHERE job_id=? LIMIT 1', (run.id,)).fetchone():
+                    copier = copy_silent
+        await asyncio.to_thread(copier, src, dest)
         await asyncio.to_thread(validate_media, dest, "video")
         return dest
 
     async def monitor(self, run, client, ws, pid, v, deadline, revoked=None):
         next_queue = 0
+        node_stage = "本机节点执行中"
         while time.monotonic() < deadline:
             rec = (await self.get(client, "/history/" + pid)).get(pid)
             if rec:
                 status = rec.get("status", {})
+                if not run.private_path and (status.get("completed") or status.get("status_str")=="error"):
+                    from backend.game.production import record_engine
+                    with run.store.connection(True) as db:
+                        record_engine(db,run.id,status.get("messages",[]))
                 if revoked is not None and v.loader:
                     loader_nodes = {m.node for m in v.models if m.folder == "loras"}
                     diagnostics = [
@@ -245,7 +256,7 @@ class ComfyUIBackend(InferenceBackend):
                     run.stage("正在取消，等待本机释放执行资源")
                 else:
                     run.stage(
-                        "本机节点执行中"
+                        node_stage
                         if pid in q["queue_running"]
                         else "等待本机输出"
                     )
@@ -263,7 +274,16 @@ class ComfyUIBackend(InferenceBackend):
                         and event.get("type")
                         in ("executing", "progress", "execution_start")
                     ):
-                        run.stage("本机节点执行中")
+                        update = event.get("data", {})
+                        if (
+                            event["type"] == "progress"
+                            and isinstance(update.get("max"), int)
+                            and isinstance(update.get("value"), int)
+                        ):
+                            node_stage = f"推理进度 {update['value']} / {update['max']}"
+                        else:
+                            node_stage = "本机节点执行中"
+                        run.stage(node_stage)
                 # Throttle history reads even if the server streams many node events.
                 await asyncio.sleep(0.2)
             except TimeoutError:
@@ -302,6 +322,16 @@ class ComfyUIBackend(InferenceBackend):
                     p.active_lora,
                 )
                 validate_request(req, adapter.cap)
+                saved = run.job.get("comfy_prompt_id")
+                if saved:
+                    record = (await self.get(client,"/history/"+saved)).get(saved)
+                    queues = self.queues(await self.get(client,"/queue"))
+                    if not record and not any(saved in ids for ids in queues.values()):
+                        raise LostExecution("上次推理在 ComfyUI 队列和历史中均不存在")
+                    from collections import Counter
+                    variant=next(v for counts,v,_ in adapter.graphs if v.reference_node or counts==dict(Counter(req.roles)))
+                    submitted=True
+                    return await self.monitor(run,client,None,saved,variant,deadline,adapter.revocation_paths.get(variant.workflow))
                 run.stage("等待本机队列空闲")
                 while any(self.queues(await self.get(client, "/queue")).values()):
                     run.check()
@@ -316,6 +346,12 @@ class ComfyUIBackend(InferenceBackend):
                 bound = req.model_copy(update={"prompt":"private caption"}) if run.private_path else req
                 graph, v = adapter.render(bound, names, f"{run.comfy_subfolder}/{uuid4()}")
                 body = {"client_id": client_id, "prompt": graph}
+                if not run.private_path:
+                    with run.store.connection(True) as db:
+                        if db.execute('SELECT 1 FROM game_assets WHERE job_id=? LIMIT 1', (run.id,)).fetchone():
+                            disconnect_audio(graph)
+                        db.execute("""UPDATE game_assets SET context=json_set(context,
+                            '$.workflow_snapshot',json(?)) WHERE job_id=?""",(json.dumps(graph),run.id))
                 if run.private_path:
                     private_comfy.protect_graph(graph, v, privacy.staging(self.cfg, "input", run.staging_key), req.prompt)
                     generation_id = str(uuid4())
@@ -331,6 +367,12 @@ class ComfyUIBackend(InferenceBackend):
                 run.check()
                 if run.private_path:
                     privacy.write_json(run.private_path / "comfy.json", journal)
+                if not run.private_path:
+                    with run.store.connection() as db:
+                        agent_job=db.execute("SELECT 1 FROM agent_items WHERE job_id=?",(run.id,)).fetchone()
+                    if agent_job:
+                        body["prompt_id"]=str(uuid4())
+                        run.remote(body["prompt_id"])
                 submitted = True
                 res = await client.post("/prompt", json=body)
                 if res.status_code == 400:

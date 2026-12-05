@@ -108,9 +108,10 @@ def test_reject_invalid_parameters(client, patch):
     assert not client.get("/api/jobs").json()
 
 
-def test_comfy_missing_workflow(cfg):
+def test_comfy_missing_workflow(cfg, operator_auth):
     cfg.inference_backend = "comfyui"
     with TestClient(create_app(cfg), base_url="http://localhost") as http:
+        http.auth = operator_auth
         result = submit(http, candidate())
         assert result.status_code == 503 and "WORKFLOW_NOT_CONFIGURED" in result.text
         assert not http.get("/api/jobs").json()

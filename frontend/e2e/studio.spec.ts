@@ -5,6 +5,7 @@ test("提交、播放、下载、刷新、素材预览、取消和独立删除",
   page.on("pageerror", (e) => errors.push(e.message));
   await page.goto("/");
   await expect(page.getByText("推理引擎在线")).toBeVisible();
+  const initialJobs = await page.locator(".history article").count();
   await page.getByLabel("场景提示词").fill("浏览器验收：山间长镜头");
   await page.getByRole("button", { name: "生成视频", exact: true }).click();
   const player = page.locator(".viewer video");
@@ -56,7 +57,7 @@ test("提交、播放、下载、刷新、素材预览、取消和独立删除",
     .locator("article.selected")
     .getByRole("button", { name: "删除", exact: true })
     .click();
-  await expect(page.locator(".history article")).toHaveCount(1);
+  await expect(page.locator(".history article")).toHaveCount(initialJobs + 1);
   await page.getByRole("button", { name: "参考生成", exact: true }).click();
   await page.getByLabel("参考视频", { exact: true }).setInputFiles({
     name: "reference.mp4",
@@ -79,7 +80,7 @@ test("提交、播放、下载、刷新、素材预览、取消和独立删除",
     timeout: 15000,
   });
   await page.getByRole("button", { name: "重新生成" }).click();
-  await expect(page.locator(".history article")).toHaveCount(3);
+  await expect(page.locator(".history article")).toHaveCount(initialJobs + 3);
   await page.setViewportSize({ width: 390, height: 844 });
   expect(
     await page.evaluate(

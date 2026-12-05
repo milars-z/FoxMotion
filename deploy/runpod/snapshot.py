@@ -35,6 +35,11 @@ def inputs(db):
     for job, raw in db.execute("SELECT job_id,input_files_json FROM jobs"):
         for item in json.loads(raw):
             yield "inputs/" + media_path(job, item["name"]), item["size"]
+    if db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='game_assets'").fetchone():
+        for key,size in db.execute("SELECT id,bytes FROM game_assets WHERE status='completed'"):
+            if not uuid_name(key) or not isinstance(size,int) or size<1:
+                raise ValueError("Invalid completed Game Studio asset")
+            yield f"game/{key}/asset.zip",size
 
 
 class DigestWriter:
@@ -136,8 +141,8 @@ def restore(data, backups, results, stamp):
                         parts = item.name.split("/")
                         if (
                             len(parts) != 3
-                            or parts[0] != "inputs"
-                            or media_path(*parts[1:]) != "/".join(parts[1:])
+                            or not ((parts[0] == "game" and uuid_name(parts[1]) and parts[2]=="asset.zip")
+                                    or (parts[0]=="inputs" and media_path(*parts[1:]) == "/".join(parts[1:])))
                         ):
                             raise ValueError("Invalid input archive path")
                     if item.size + reserve > shutil.disk_usage(stage).free:
@@ -161,9 +166,29 @@ def restore(data, backups, results, stamp):
                 name: size for name, size in seen.items() if name != "studio.db"
             }:
                 raise ValueError("Snapshot input inventory mismatch")
+            # A restored volume may predate later executions. Preserve receipts and
+            # hold queued agent batches for reconciliation before starting new GPU work.
+            agents=db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='agent_items'").fetchone()
+            excluded=""
+            if agents:
+                db.execute("""UPDATE agent_batches SET paused=1 WHERE id IN
+                    (SELECT i.batch_id FROM agent_items i JOIN jobs j USING(job_id)
+                     WHERE j.status IN ('queued','running'))""")
+                excluded=""" AND job_id NOT IN (SELECT job_id FROM agent_items)
+                """
+                # An acknowledged Comfy prompt is reattached by the Worker. A queued
+                # job with an output object from after the snapshot needs operator review.
+                for job,status,prompt in db.execute("""SELECT j.job_id,j.status,j.comfy_prompt_id FROM jobs j
+                        JOIN agent_items i USING(job_id) WHERE j.status IN ('queued','running')""").fetchall():
+                    if not uuid_name(job):raise ValueError("Invalid agent job ID")
+                    has_output=any((results/job).glob("*.mp4")) or any((results/job).glob("*.webm"))
+                    if has_output or (status=="running" and not prompt):
+                        db.execute("""UPDATE jobs SET status='interrupted', stage='恢复快照，待核对',
+                            error_message='请核对持久卷成片和原执行记录',finished_at=? WHERE job_id=?""",
+                            (datetime.now(UTC).isoformat(),job))
             db.execute("DELETE FROM worker_state")
             db.execute(
-                "UPDATE jobs SET status='interrupted', stage='恢复快照', error_message='请手动重新生成', finished_at=? WHERE status IN ('queued','running')",
+                "UPDATE jobs SET status='interrupted', stage='恢复快照', error_message='请手动重新生成', finished_at=? WHERE status IN ('queued','running')"+excluded,
                 (datetime.now(UTC).isoformat(),),
             )
             missing = []

@@ -1,0 +1,127 @@
+{
+  "project": {
+    "name": "Phase 6 F02 与 F11 候选"
+  },
+  "tier": "draft",
+  "max_tasks": 4,
+  "gpu_hours": 0.45,
+  "max_retries": 0,
+  "characters": [
+    {
+      "character": {
+        "name": "F02 重装锤盾卫士",
+        "background": "#ffffff",
+        "weapon": "右手方头锤、另一手大盾，锤和盾各一件",
+        "view": "固定镜头，保持原画三分之四视角",
+        "prompt": "Static camera. Full body visible, generous margin. Flat white background, no scene, no camera motion."
+      },
+      "images": [
+        {
+          "path": "../../data/phase6/real-input/F02.png",
+          "purpose": "main",
+          "label": "full body F02"
+        }
+      ],
+      "actions": [
+        {
+          "description": "March in place: left foot lifts, lands, then right foot lifts and lands. Distinct knee bends, complete one two-step cycle.",
+          "duration": 2,
+          "steps": 4,
+          "resolution": "608x352",
+          "route": "reference",
+          "profile": "ref2va_turbo",
+          "seed": 6281,
+          "recipe": {
+            "animation_name": "walk",
+            "count": 16,
+            "loop": true,
+            "width": 256,
+            "align": "feet",
+            "key": "#ffffff",
+            "tolerance": 48,
+            "softness": 24,
+            "border_only": true
+          }
+        },
+        {
+          "description": "Raise the hammer, swing it forward once, recoil to the starting guard. The other hand keeps the same shield steady.",
+          "duration": 2,
+          "steps": 4,
+          "resolution": "608x352",
+          "route": "reference",
+          "profile": "ref2va_turbo",
+          "seed": 6282,
+          "recipe": {
+            "animation_name": "attack",
+            "count": 16,
+            "loop": false,
+            "width": 256,
+            "align": "feet",
+            "key": "#ffffff",
+            "tolerance": 48,
+            "softness": 24,
+            "border_only": true
+          }
+        }
+      ]
+    },
+    {
+      "character": {
+        "name": "F11 双棒战鼓手",
+        "background": "#ffffff",
+        "weapon": "腰部系小鼓，双手各握一根青色鼓棒",
+        "view": "固定镜头，保持原画三分之四视角",
+        "prompt": "Static camera. Full body visible, generous margin. Flat white background, no scene, no camera motion."
+      },
+      "images": [
+        {
+          "path": "../../data/phase6/real-input/F11.png",
+          "purpose": "main",
+          "label": "full body F11"
+        }
+      ],
+      "actions": [
+        {
+          "description": "March in place: left foot lifts, lands, then right foot lifts and lands. Distinct knee bends, complete one two-step cycle.",
+          "duration": 2,
+          "steps": 4,
+          "resolution": "608x352",
+          "route": "reference",
+          "profile": "ref2va_turbo",
+          "seed": 6281,
+          "recipe": {
+            "animation_name": "walk",
+            "count": 16,
+            "loop": true,
+            "width": 256,
+            "align": "feet",
+            "key": "#ffffff",
+            "tolerance": 48,
+            "softness": 24,
+            "border_only": true
+          }
+        },
+        {
+          "description": "Strike the waist drum once with each stick in turn, accent the second strike, then return to ready pose. Keep the sticks in their hands.",
+          "duration": 2,
+          "steps": 4,
+          "resolution": "608x352",
+          "route": "reference",
+          "profile": "ref2va_turbo",
+          "seed": 6282,
+          "recipe": {
+            "animation_name": "attack",
+            "count": 16,
+            "loop": false,
+            "width": 256,
+            "align": "feet",
+            "key": "#ffffff",
+            "tolerance": 48,
+            "softness": 24,
+            "border_only": true
+          }
+        }
+      ]
+    }
+  ]
+}

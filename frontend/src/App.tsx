@@ -121,10 +121,10 @@ export function App() {
           <span className="mark" aria-hidden="true">
             H3
           </span>
-          <b>H3 Video Studio</b>
+          <b>FoxMotion 视频工作台</b>
         </div>
         <span className="topdiv" />
-        <span className="worklabel">创作空间</span>
+        <a className="worklabel" href="?studio=game">游戏动画工作台</a>
         <div className="topright">
           <LockKeyhole size={14} /> 私有工作区
         </div>
@@ -197,7 +197,7 @@ export function App() {
           <span>
             <HardDrive size={14} /> 可用空间 {sys?.disk_free_gib ?? "—"} GiB
           </span>
-          <b>H3 VIDEO STUDIO</b>
+          <b>FoxMotion</b>
         </footer>
       </main>
     </>

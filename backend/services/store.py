@@ -76,11 +76,11 @@ class Store:
         )
 
     def claim(self):
+        from backend.game import production
         with self.connection(True) as db:
-            row = db.execute(
-                "SELECT job_id FROM jobs WHERE status='queued' ORDER BY created_at,rowid LIMIT 1"
-            ).fetchone()
+            row = production.candidate(db)
             if row:
+                production.claimed(db,row[0])
                 db.execute(
                     "UPDATE jobs SET status='running',started_at=?,stage='准备执行' WHERE job_id=?",
                     (now(), row[0]),
@@ -100,6 +100,9 @@ class Store:
             ).fetchone()
             if row and row[0] and status != "interrupted":
                 status, stage, error, output = "canceled", "已取消", None, None
+            from backend.game.production import record
+            if row and record(db,job_id,status,stage,error,now()):
+                return
             db.execute(
                 """UPDATE jobs SET status=?,stage=?,finished_at=?,error_message=?,output_path=?
                        WHERE job_id=? AND status='running'""",
@@ -116,7 +119,16 @@ class Store:
             )
 
     def recover(self):
+        from backend.game.production import record
         with self.connection(True) as db:
+            row = db.execute("""SELECT j.* FROM jobs j JOIN agent_items i USING(job_id)
+                WHERE j.status='running'""").fetchone()
+            if row and row["backend"]=="comfyui" and row["comfy_prompt_id"]:
+                return dict(row)
+            if row:
+                pulse=db.execute("SELECT heartbeat FROM worker_state WHERE id=1").fetchone()
+                ended=max(row["started_at"],pulse[0]) if pulse else row["started_at"]
+                record(db,row["job_id"],"interrupted","执行中断","Worker 重启",ended)
             db.execute(
                 """UPDATE jobs SET status='interrupted',stage='执行中断',finished_at=?,
                         error_message=CASE WHEN privacy_mode=1 THEN '保密执行中断，正在清理'\n                        ELSE 'Worker 上次执行中断，可重新生成。' END WHERE status='running'""",

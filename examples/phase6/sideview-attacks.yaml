@@ -1,0 +1,26 @@
+project:
+  name: 横版短腿角色动作
+tier: custom
+gpu_hours: 0.14
+max_tasks: 2
+max_retries: 0
+characters:
+  - character:
+      name: F02 横版锤盾
+      background: '#d0048e'
+      proportions: 大头、厚靴、短腿，保持侧面参考里的头身比。
+    images:
+      - {path: refs/F02-windup.png, purpose: main, label: 举锤过盔顶，方锤左右两端共轴}
+      - {path: refs/F02-low.png, purpose: pose, label: 前脚外侧的低位砸击，锤柄接在锤头正中}
+    actions:
+      - description: Raise the hammer above the helmet and swing it down in an arc to a low impact in front of the boot. Recover to guard.
+        sideview: {action: attack, equipment: hammer_shield, reference_index: 0, contact_pose_index: 1}
+  - character:
+      name: F11 横版鼓手
+      background: '#d0048e'
+      proportions: 大头、短腿、短靴，保持侧面参考里的体型。
+    images:
+      - {path: refs/F11-ready.png, purpose: main, label: 向右侧面，左右手各持一根鼓棒}
+    actions:
+      - description: 鼓手向前交替击鼓攻击
+        sideview: {action: attack, equipment: drumsticks, reference_index: 0}

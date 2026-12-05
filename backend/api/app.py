@@ -95,10 +95,24 @@ def create_app(cfg: Settings):
     store, engine = Store(cfg.data_dir), build_backend(cfg)
     app.state.store = store
     app.state.engine = engine
+    from backend.game.api import router as game_router
+    app.include_router(game_router(cfg,store,engine))
     app.add_middleware(TrustedHostMiddleware, allowed_hosts=["127.0.0.1", "localhost"])
 
     @app.middleware("http")
     async def private_access(request: HttpRequest, call_next):
+        authorization=request.headers.get("authorization","")
+        path=request.url.path
+        if authorization.lower().startswith("bearer ") and not path.startswith("/api/v1/"):
+            return JSONResponse({"detail":"Agent 凭据仅适用于 /api/v1/"},403)
+        if cfg.inference_backend=="comfyui" and (
+            request.method=="POST" and (path in ("/api/jobs","/api/game/generate") or path.endswith("/regenerate"))
+            or request.method=="PUT" and path.endswith("/review")
+        ):
+            from backend.agent.tokens import operator_access
+            if not operator_access(cfg,authorization):
+                return JSONResponse({"detail":"请输入工作台操作员凭据，用户名 studio"},401,
+                    headers={"WWW-Authenticate":'Basic realm="FoxMotion Studio", charset="UTF-8"'})
         if request.method in {"POST", "DELETE", "PUT", "PATCH"}:
             origin = request.headers.get("origin")
             if origin and (
@@ -339,6 +353,16 @@ def create_app(cfg: Settings):
                         shutil.copyfile(src, root / name)
                         inputs.append({**meta, "name": name})
                     result = store.insert(db, key, req, inputs, cfg.inference_backend)
+                    asset = db.execute("SELECT recipe,context FROM game_assets WHERE job_id=? ORDER BY created LIMIT 1",(str(job_id),)).fetchone()
+                    if asset:
+                        from backend.game.assets import Recipe
+                        from backend.game.queue import enqueue
+                        from backend.game.production import register
+                        ctx = json.loads(asset["context"])
+                        ctx.pop("workflow_snapshot",None)
+                        ctx["parent_job_id"] = str(job_id)
+                        register(db,key,ctx)
+                        enqueue(db,key,Recipe.model_validate_json(asset["recipe"]),ctx)
                 return public(result, cfg)
             except BaseException:
                 clear_job(store.root / "inputs", key)
@@ -386,6 +410,8 @@ def create_app(cfg: Settings):
             if not await ComfyUIBackend(cfg).safe_to_clean(row["comfy_prompt_id"]):
                 raise HTTPException(409, "请待本机 ComfyUI 队列空闲后再删除中断任务")
         with store.connection(True) as db:
+            if db.execute("SELECT 1 FROM game_assets WHERE job_id=?", (key,)).fetchone():
+                raise HTTPException(409, "游戏资产引用了此原片，请保留源视频")
             db.execute("DELETE FROM jobs WHERE job_id=?", (key,))
             db.execute("INSERT OR IGNORE INTO trash VALUES(?)", (key,))
         try:
@@ -416,6 +442,8 @@ def create_app(cfg: Settings):
             filename=f"h3-{job_id}{path.suffix}" if download else None,
         )
 
+    from backend.agent.api import attach
+    attach(app,cfg,store,engine)
     dist = Path(__file__).resolve().parents[2] / "frontend" / "dist"
     if dist.is_dir():
         app.mount("/", StaticFiles(directory=dist, html=True), name="studio")

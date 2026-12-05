@@ -1,0 +1,8 @@
+[mcp_servers.foxmotion]
+command = 'F:\video_test\data\phase6\sdk-env\Scripts\python.exe'
+args = ["-m", "foxmotion_sdk.mcp_server"]
+
+[mcp_servers.foxmotion.env]
+FOXMOTION_URL = "http://127.0.0.1:17860"
+FOXMOTION_TOKEN_FILE = 'F:\video_test\.private\phase6\agent.token'
+FOXMOTION_ASSET_ROOT = 'F:\video_test\data\phase6'

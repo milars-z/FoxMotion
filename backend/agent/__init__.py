@@ -1,0 +1,1 @@
+"""Versioned private automation service."""

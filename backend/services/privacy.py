@@ -19,7 +19,7 @@ from backend.services.files import inside, job_dir
 
 def local_dir(path):
     path = Path(path).absolute()
-    if path.resolve() != path or path.is_relative_to("/workspace"):
+    if path.resolve() != path or path.is_relative_to(Path(path.anchor) / "workspace"):
         raise RuntimeError("保密目录必须位于容器本地盘")
     ancestor = path
     while not ancestor.exists():

@@ -1,6 +1,5 @@
 """One opt-in synthetic inference per supervised Comfy process. Status is read-only."""
 import argparse
-import fcntl
 import json
 import os
 import sqlite3
@@ -51,6 +50,9 @@ def main():
         print(json.dumps(state))
         return 0
     root.mkdir(mode=0o700, exist_ok=True)
+    if (directory / "state.json").is_file():
+        return 0 if json.loads((directory / "state.json").read_text()).get("inference_ready") else 1
+    import fcntl  # Fresh GPU warmups run on the Linux Pod.
     with (root / "warmup.lock").open("a") as lock:
         try:
             fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
